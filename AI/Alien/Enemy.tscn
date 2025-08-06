@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3 uid="uid://dccyxu8tcmbkm"]
+
+[ext_resource type="Script" uid="uid://cbq11iiefukwe" path="res://AI/AIController.gd" id="1_31qan"]
+[ext_resource type="PackedScene" uid="uid://c2tcjs26j25ww" path="res://AI/Alien/alien-bug.glb" id="2_fjhvp"]
+[ext_resource type="Script" uid="uid://ccji2hnnvbpwt" path="res://AI/StateMachine.gd" id="3_d1yft"]
+[ext_resource type="Script" uid="uid://pfxp8ib804xt" path="res://AI/States/WanderState.gd" id="4_wyygr"]
+[ext_resource type="Script" uid="uid://7bm2aogk7j1o" path="res://AI/States/ChaseState.gd" id="5_kk3u7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5vw27"]
+radius = 0.146028
+height = 0.795601
+
+[node name="Enemy" type="CharacterBody3D"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+script = ExtResource("1_31qan")
+
+[node name="alien-bug" parent="." instance=ExtResource("2_fjhvp")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.389462, 0)
+shape = SubResource("CapsuleShape3D_5vw27")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("default_state")]
+script = ExtResource("3_d1yft")
+default_state = NodePath("Wander")
+
+[node name="Wander" type="Node" parent="StateMachine"]
+script = ExtResource("4_wyygr")
+controller_path = NodePath("../..")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("5_kk3u7")
+lose_interest_range = 15.0
+controller_path = NodePath("../..")
+
+[connection signal="target_reached" from="NavigationAgent3D" to="StateMachine" method="_on_navigation_agent_3d_target_reached"]
+[connection signal="target_reached" from="NavigationAgent3D" to="StateMachine" method="on_target_reached"]

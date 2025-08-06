@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://eyl10id0kblc"]
+
+[ext_resource type="Script" uid="uid://t01xq4atuoqk" path="res://Items/WorldItem.gd" id="1_ody6p"]
+[ext_resource type="Material" uid="uid://mj84qqr0mc2g" path="res://Models/Chalice/Chalice.tres" id="2_vdrrl"]
+[ext_resource type="ArrayMesh" uid="uid://bpocy4vwis0ms" path="res://Models/Chalice/Chalice.obj" id="3_y1nbf"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_kek77"]
+height = 3.26805
+radius = 0.983887
+
+[node name="WorldItem_Chalice" type="StaticBody3D"]
+transform = Transform3D(0.09, 0, 0, 0, 0.09, 0, 0, 0, 0.09, 0, 0, 0)
+constant_linear_velocity = Vector3(-0.2, 0, 0)
+script = ExtResource("1_ody6p")
+item_name = "Chalice"
+interact_prompt = "Pickup Chalice"
+
+[node name="Model" type="MeshInstance3D" parent="."]
+material_override = ExtResource("2_vdrrl")
+mesh = ExtResource("3_y1nbf")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.273913, 0)
+shape = SubResource("CylinderShape3D_kek77")

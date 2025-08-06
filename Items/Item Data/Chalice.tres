@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dg0xicf0io7na"]
+
+[ext_resource type="Script" uid="uid://blnjc5wkwdf58" path="res://Items/Item.gd" id="1_a70um"]
+[ext_resource type="Texture2D" uid="uid://bc1xxvuqhkdwn" path="res://Items/Icons/Chalice.png" id="1_k3nsf"]
+
+[resource]
+script = ExtResource("1_a70um")
+display_name = "Chalice"
+icon = ExtResource("1_k3nsf")
+max_stack_size = 12
+can_drop = true
+metadata/_custom_type_script = "uid://blnjc5wkwdf58"
